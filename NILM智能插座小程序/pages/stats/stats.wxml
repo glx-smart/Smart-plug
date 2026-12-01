@@ -1,0 +1,62 @@
+<view class="page">
+  <view class="block" style="margin-top:8rpx">
+    <view class="chart-wrap">
+      <view class="chart-cap">
+        <text class="t">近 7 天用电</text>
+        <text class="m">kWh</text>
+      </view>
+      <canvas type="2d" id="weekChart" class="chart short"></canvas>
+    </view>
+  </view>
+
+  <view class="block">
+    <view class="block-head">
+      <text class="h2">今日分项</text>
+      <text class="tag">7.42 kWh</text>
+    </view>
+    <view class="share-row" wx:for="{{share}}" wx:key="id">
+      <view class="sw" style="background:{{item.color}}"></view>
+      <view class="share-mid">
+        <view class="share-top">
+          <text>{{item.name}}</text>
+          <text class="p">{{item.pct}}%</text>
+        </view>
+        <view class="share-bar">
+          <view class="fill" style="width:{{item.barPct}}%;background:{{item.color}}"></view>
+        </view>
+      </view>
+      <view class="share-kwh">{{item.kwh}}<text class="u">kWh</text></view>
+    </view>
+  </view>
+
+  <view class="block">
+    <view class="block-head">
+      <text class="h2">异常记录</text>
+      <text class="tag">分级预警</text>
+    </view>
+    <view class="log">
+      <text class="tm">12-01 10:24</text>
+      <view class="tt">总功率 3,290 W 超过额定上限，继电器已断开</view>
+    </view>
+    <view class="log">
+      <text class="tm">11-30 21:07</text>
+      <view class="tt">电水壶加热功率较基线下降 12%，疑似加热管结垢</view>
+    </view>
+    <view class="log">
+      <text class="tm">11-30 08:12</text>
+      <view class="tt">空调启动电流峰值偏高，压缩机可能润滑不足</view>
+    </view>
+    <view class="log">
+      <text class="tm">11-29 23:40</text>
+      <view class="tt">冰箱待机功耗 3.1 W，高于同类基线</view>
+    </view>
+  </view>
+
+  <view class="block">
+    <view class="block-head">
+      <text class="h2">节能建议</text>
+      <text class="tag">本周</text>
+    </view>
+    <view class="advice">空调与电饭煲合计占今日用电 62%。若把空调定时在 23:00 前关闭、电饭煲保温改到用餐前 20 分钟启动，按当前电价估算每月可省约 11 元，同时减少 2.4 kWh 待机损耗。</view>
+  </view>
+</view>

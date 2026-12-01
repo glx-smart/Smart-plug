@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="block" style="margin-top:8rpx">
+    <view class="block-head">
+      <text class="h2">总负荷分解</text>
+      <text class="tag">NMF</text>
+    </view>
+    <view class="chart-wrap">
+      <canvas type="2d" id="compChart" class="chart"></canvas>
+      <view class="legend">
+        <view class="lg" wx:for="{{list}}" wx:key="id">
+          <view class="sw" style="background:{{item.color}}"></view>
+          <text>{{item.name}} {{item.w}}W</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="block">
+    <view class="block-head">
+      <text class="h2">用电器清单</text>
+      <text class="tag">{{list.length}} 台</text>
+    </view>
+    <view class="ap" wx:for="{{list}}" wx:key="id">
+      <view class="ap-l">
+        <view class="dot" style="background:{{item.color}}"></view>
+        <view style="min-width:0">
+          <view class="ap-name">{{item.name}}</view>
+          <view class="ap-note">{{item.note}}</view>
+        </view>
+      </view>
+      <view class="ap-conf">
+        <view class="conf-bar">
+          <view class="conf-fill" style="width:{{item.conf}}%;background:{{item.color}}"></view>
+        </view>
+        <view class="conf-num">置信度 {{item.conf}}%</view>
+      </view>
+      <view class="ap-w">{{item.on ? item.w : 0}}<text class="u">W</text></view>
+      <switch class="mini-sw" checked="{{item.on}}" color="#1846C7" data-id="{{item.id}}" bindchange="onSwitch" />
+    </view>
+  </view>
+</view>

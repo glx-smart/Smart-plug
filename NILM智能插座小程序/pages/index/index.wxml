@@ -1,0 +1,92 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-top">
+      <text class="hero-label">当前总功率</text>
+      <text class="live">LIVE</text>
+    </view>
+    <view class="hero-num">
+      <text class="num">{{power}}</text>
+      <text class="unit">W</text>
+    </view>
+    <view class="hero-meta">
+      <text>{{stateText}}</text>
+      <text class="sep">·</text>
+      <text>{{updated}}</text>
+    </view>
+    <canvas type="2d" id="heroWave" class="hero-wave"></canvas>
+  </view>
+
+  <view class="kpis">
+    <view class="kpi">
+      <view class="k">今日用电</view>
+      <view class="v">{{kwh}}<text class="u">kWh</text></view>
+    </view>
+    <view class="kpi">
+      <view class="k">今日电费</view>
+      <view class="v">{{fee}}<text class="u">元</text></view>
+    </view>
+    <view class="kpi">
+      <view class="k">设备温度</view>
+      <view class="v">{{temp}}<text class="u">℃</text></view>
+    </view>
+    <view class="kpi">
+      <view class="k">识别置信度</view>
+      <view class="v">{{conf}}<text class="u">%</text></view>
+    </view>
+  </view>
+
+  <view class="alert" wx:if="{{alert}}">
+    <text class="ico">!</text>
+    <view class="body">
+      <view class="t">总功率接近额定上限</view>
+      <view>{{alertText}}</view>
+    </view>
+    <text class="btn" bindtap="onCut">立即断电</text>
+  </view>
+
+  <view class="block">
+    <view class="block-head">
+      <text class="h2">正在运行</text>
+      <text class="tag">{{running.length}} 台</text>
+    </view>
+    <block wx:if="{{running.length}}">
+      <view class="row" wx:for="{{running}}" wx:key="id">
+        <view class="row-l">
+          <view class="dot" style="background:{{item.color}}"></view>
+          <view>
+            <view class="row-t">{{item.name}}</view>
+            <view class="row-s">{{item.note}}</view>
+          </view>
+        </view>
+        <view class="row-v">{{item.w}}<text class="u">W</text></view>
+      </view>
+    </block>
+    <view class="row" wx:else>
+      <view class="row-l">
+        <view class="row-t" style="color:#6C706C">无设备运行</view>
+      </view>
+      <view class="row-s">输出回路待机</view>
+    </view>
+  </view>
+
+  <view class="block">
+    <view class="block-head">
+      <text class="h2">本地控制</text>
+      <text class="tag">继电器</text>
+    </view>
+    <view class="ctrl">
+      <view>
+        <view class="row-t">输出回路</view>
+        <view class="row-s">{{relaySub}}</view>
+      </view>
+      <switch checked="{{relay}}" color="#1846C7" bindchange="onRelay" />
+    </view>
+    <view class="ctrl">
+      <view>
+        <view class="row-t">蜂鸣器预警</view>
+        <view class="row-s">电压或电流异常时本地鸣响</view>
+      </view>
+      <switch checked="{{buzz}}" color="#1846C7" bindchange="onBuzz" />
+    </view>
+  </view>
+</view>

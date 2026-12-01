@@ -1,0 +1,5 @@
+.share-kwh,
+.share-top .p {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+}

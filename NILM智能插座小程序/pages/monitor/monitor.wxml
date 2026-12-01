@@ -1,0 +1,46 @@
+<view class="page">
+  <view class="reads">
+    <view class="read"><view class="k">电压</view><view class="v">{{v}}<text class="u">V</text></view></view>
+    <view class="read"><view class="k">电流</view><view class="v">{{i}}<text class="u">A</text></view></view>
+    <view class="read"><view class="k">功率因数</view><view class="v">{{pf}}</view></view>
+    <view class="read"><view class="k">温度</view><view class="v">{{temp}}<text class="u">℃</text></view></view>
+  </view>
+
+  <view class="alert" wx:if="{{alert}}">
+    <text class="ico">!</text>
+    <view class="body">
+      <view class="t">负载超限</view>
+      <view>总功率已超过 3000 W 预警线，返回概览页可执行保护断电。</view>
+    </view>
+  </view>
+
+  <view class="block">
+    <view class="block-head">
+      <text class="h2">总功率曲线</text>
+      <text class="tag">W</text>
+    </view>
+    <view class="chart-wrap">
+      <canvas type="2d" id="powerChart" class="chart"></canvas>
+    </view>
+  </view>
+
+  <view class="block">
+    <view class="block-head">
+      <text class="h2">电压波形</text>
+      <text class="tag">220 V / 50 Hz</text>
+    </view>
+    <view class="chart-wrap">
+      <canvas type="2d" id="waveChart" class="chart wave"></canvas>
+    </view>
+  </view>
+
+  <view class="block">
+    <view class="block-head">
+      <text class="h2">谐波频谱</text>
+      <text class="tag">THD {{thd}}%</text>
+    </view>
+    <view class="chart-wrap">
+      <canvas type="2d" id="harmChart" class="chart short"></canvas>
+    </view>
+  </view>
+</view>

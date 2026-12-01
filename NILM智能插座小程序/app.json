@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/monitor/monitor",
+    "pages/identify/identify",
+    "pages/stats/stats"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#EFEDE5",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "智能插座",
+    "backgroundColor": "#EFEDE5",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#6C706C",
+    "selectedColor": "#1846C7",
+    "backgroundColor": "#F8F7F1",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "概览" },
+      { "pagePath": "pages/monitor/monitor", "text": "监测" },
+      { "pagePath": "pages/identify/identify", "text": "识别" },
+      { "pagePath": "pages/stats/stats", "text": "统计" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

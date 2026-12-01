@@ -1,0 +1,10 @@
+.mini-sw {
+  transform: scale(0.72);
+  transform-origin: right center;
+  margin-right: -6rpx;
+}
+
+.ap-w {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+}

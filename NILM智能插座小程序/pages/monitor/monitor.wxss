@@ -1,0 +1,6 @@
+/* 监测页样式继承 app.wxss，此处按需补充 */
+
+.read .v {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+}
